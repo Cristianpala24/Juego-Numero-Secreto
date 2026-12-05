@@ -1,40 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>JS Game</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juego del Número Secreto</title>
+  <meta name="description" content="Adivina el número secreto en tres niveles de dificultad.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
 </head>
-
 <body>
-
-    <div class="container">
-        <div class="container__contenido">
-            <div class="container__informaciones">
-                <div class="container__texto">
-                    <h1></h1>
-                    <p class="texto__parrafo"></p>
-                </div>
-                <input type="number" id="valorUsuario" min="1" max="10" class="container__input">
-                <div class="chute container__botones">
-                    <button onclick="verificarIntento();" class="container__boton">Intentar</button>
-                    <button onclick="reiniciarJuego()" class="container__boton" id="reiniciar" disabled>Nuevo juego</button>
-                </div>
-            </div>
-            <img src="./img/ia.png" alt="Una persona mirando a la izquierda" class="container__imagen-persona" />
-        </div>
-    </div>
-
-
-
-
-    <script src="app.js" defer></script>
+  <main class="juego">
+    <section>
+      <h1>Número <span>Secreto</span></h1>
+      <div class="barra">
+        <label>Nivel
+          <select id="nivel"><option value="facil">Fácil (1-10)</option><option value="medio">Medio (1-50)</option><option value="dificil">Difícil (1-100)</option></select>
+        </label>
+        <button id="sonido" type="button" class="secundario" aria-pressed="false">🔇 Sonido</button>
+      </div>
+      <p id="mensaje" class="mensaje" role="status"></p>
+      <p id="rango"></p>
+      <form id="formulario" novalidate>
+        <label for="valor" class="sr">Tu número</label>
+        <input id="valor" type="number" inputmode="numeric" min="1" placeholder="Tu número" autocomplete="off">
+        <button id="probar">Intentar</button>
+        <button id="nueva" type="button" class="secundario">Nuevo juego</button>
+      </form>
+      <dl><div><dt>Intentos</dt><dd id="restantes"></dd></div><div><dt>Racha</dt><dd id="racha"></dd></div><div><dt>Récord</dt><dd id="record"></dd></div></dl>
+      <ul id="historial" aria-label="Historial de intentos"></ul>
+      <p class="nota">Sin anuncios ni rastreo. Tu récord se guarda solo en este navegador.</p>
+    </section>
+    <img src="img/ia.png" alt="" aria-hidden="true">
+  </main>
 </body>
-
 </html>
